@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://diky2uog2mjsa"]
+
+[ext_resource type="Script" uid="uid://bva37t1asosjm" path="res://Player/player.gd" id="1_toxye"]
+[ext_resource type="Texture2D" uid="uid://cav3aoalxsxr1" path="res://Texture/icon.svg" id="2_f5lnt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r23e8"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_toxye")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15625, 0.234375)
+texture = ExtResource("2_f5lnt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_r23e8")
