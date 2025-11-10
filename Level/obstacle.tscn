@@ -1,6 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://nn3j77u0kyk3"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqyk6"]
+[gd_scene format=3 uid="uid://nn3j77u0kyk3"]
 
 [node name="Obstacle" type="StaticBody2D"]
 collision_layer = 8
@@ -21,5 +19,35 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_gqyk6")
+[node name="ColorRect2" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -6.0
+offset_right = 25.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 21.0
+offset_top = -2.0
+offset_right = 41.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-11, -11, 11, -11, 12, -8, 26, -7, 27, -4, 42, -3, 44, 8, 42, 19, 21, 20, 20, 15, 5, 15, 4, 11, -11, 11, -13, 1)

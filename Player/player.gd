@@ -4,6 +4,7 @@ extends CharacterBody2D
 var main_menu = load("res://Level/MainMenu.tscn")
 
 @onready var health_label = $Health_Label
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 # export variables can be changed in the inspector, so we don't have to keep going into the code
 @export var speed = 300.0
@@ -26,6 +27,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_force
 	
+	
 	# Deactivates collision with mask 3 (=OneWayTerrain)
 	if Input.is_action_just_pressed("down"):
 		set_collision_mask_value(3, false)
@@ -38,9 +40,25 @@ func _physics_process(delta):
 	var direction = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * speed
+		
+		# we check if we are going left or we are going right
+		if direction > 0:
+			sprite.flip_h = false
+		if direction < 0:
+			sprite.flip_h = true
+			
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
-
+	
+	# our little state machine to see what animation plays under what circumstances
+	if not is_on_floor():
+		sprite.play("jump")
+	elif direction:
+		sprite.play("walking")
+	else:
+		sprite.play("idle")
+	
+	# move and slide catches all inputs and applies physics
 	move_and_slide()
 
 func hurt(damage:int) -> void:

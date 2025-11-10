@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=4 uid="uid://demy0wk45n4av"]
+[gd_scene load_steps=10 format=4 uid="uid://demy0wk45n4av"]
 
 [ext_resource type="PackedScene" uid="uid://diky2uog2mjsa" path="res://Player/player.tscn" id="1_gqyk6"]
 [ext_resource type="Texture2D" uid="uid://2gyqvwvsjyx7" path="res://Texture/lospec500-32x.png" id="1_r23e8"]
 [ext_resource type="PackedScene" uid="uid://nn3j77u0kyk3" path="res://Level/obstacle.tscn" id="2_eo7o3"]
+[ext_resource type="Texture2D" uid="uid://nfrihijmbv55" path="res://Texture/tileset_preset.png" id="2_y023f"]
 [ext_resource type="PackedScene" uid="uid://c0n1ljq3ui7w5" path="res://Danger/danger.tscn" id="3_q3hbn"]
 [ext_resource type="PackedScene" uid="uid://bm4vjnt0ffgfo" path="res://Pickup/pickup.tscn" id="4_oycwn"]
 
@@ -55,6 +56,22 @@ texture_region_size = Vector2i(32, 32)
 40:0/0 = 0
 41:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_76v5r"]
+texture = ExtResource("2_y023f")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_q3hbn"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 2
@@ -62,6 +79,7 @@ physics_layer_0/collision_mask = 0
 physics_layer_1/collision_layer = 4
 physics_layer_1/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_eo7o3")
+sources/1 = SubResource("TileSetAtlasSource_76v5r")
 
 [node name="Main" type="Node2D"]
 
@@ -93,7 +111,6 @@ position = Vector2(173, 16)
 position = Vector2(-224, -248)
 
 [node name="Player" parent="." instance=ExtResource("1_gqyk6")]
-collision_mask = 6
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2, 2)
