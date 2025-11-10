@@ -75,4 +75,5 @@ func game_over() -> void:
 	get_tree().change_scene_to_packed.call_deferred(main_menu)
 
 func update_health_label() -> void:
-	health_label.text = "HEALTH: " + str(current_health)
+	pass
+	#health_label.text = "HEALTH: " + str(current_health)
